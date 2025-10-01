@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modern Events</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* Modern carousel styling */
+    #eventsCarousel {
+      border-radius: 1rem;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+
+    .carousel-item img {
+      height: 550px;
+      object-fit: cover;
+      transition: transform 1.2s ease;
+    }
+
+    .carousel-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .carousel-caption {
+      background: linear-gradient(135deg, rgba(0,0,0,0.6), rgba(0,0,0,0.3));
+      padding: 2rem;
+      border-radius: 1rem;
+      max-width: 75%;
+      opacity: 0;
+      transition: all 0.8s ease-in-out;
+    }
+
+    .carousel-item.active .carousel-caption {
+      opacity: 1;
+    }
+
+    .caption-left { transform: translateX(-100px); }
+    .caption-right { transform: translateX(100px); }
+    .caption-center { transform: translateY(50px); }
+
+    .carousel-item.active .caption-left,
+    .carousel-item.active .caption-right,
+    .carousel-item.active .caption-center {
+      transform: translateX(0) translateY(0);
+    }
+
+    /* Split layout text */
+    .event-intro {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      height: 100%;
+    }
+
+    .event-intro h2 {
+      font-weight: 700;
+      font-size: 3rem;
+      line-height: 1.2;
+    }
+
+    .event-intro p {
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (max-width: 992px) {
+      .event-intro {
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+      .carousel-caption { max-width: 90%; }
+    }
+  </style>
+</head>
+
+    <!-- Navbar -->
+    <div>
+        <nav class="navbar navbar-expand-lg navbar-dark fixed-top custom-navbar">
+            <div class="container-fluid">
+              <a class="navbar-brand d-flex align-items-center fs-3 fw-bold" href="#">
+                <img src="/assets/images/logo.png" alt="Grand Haven Logo" width="50" height="50" class="me-2 rounded-circle shadow-sm">
+                THE GRAND HAVEN
+              </a>
+              <button class="navbar-toggler" type="button" data-bs-toggle="collapse" 
+                      data-bs-target="#navbarNav" aria-controls="navbarNav" 
+                      aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+              </button>
+              <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav m-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="/index.html">Home</a></li> 
+                  <!-- Accommodation -->
+                  <li class="nav-item dropdown">
+                    <a class="nav-link" href="#Accommodation">Accommodation</a>
+                    <ul class="dropdown-menu">
+                      <li><a class="dropdown-item" href="#SUPERIOR">SUPERIOR ROOM</a></li>
+                      <li><a class="dropdown-item" href="#DELUXE">DELUXE ROOM</a></li>
+                      <li><a class="dropdown-item" href="#PREMIUM">PREMIUM ROOM</a></li>
+                      <li><a class="dropdown-item" href="#EXECUTIVE">EXECUTIVE ROOMS</a></li>
+                      <li><a class="dropdown-item" href="#SUITES">SUITES</a></li>
+                    </ul>
+                  </li>
+                  <!-- Dining -->
+                  <li class="nav-item dropdown">
+                    <a class="nav-link" href="/pages/Dining.html">Dining</a>
+                    <ul class="dropdown-menu text-uppercase">
+                      <li><a class="dropdown-item" href="#">Harbor View</a></li>
+                      <li><a class="dropdown-item" href="#">The Haven Table</a></li>
+                      <li><a class="dropdown-item" href="#">Lagoon Grill</a></li>
+                      <li><a class="dropdown-item" href="#">The Grand Brew</a></li>
+                      <li><a class="dropdown-item" href="#">Haven Lounge</a></li>
+                      <li><a class="dropdown-item" href="#">Seashells</a></li>
+                      <li><a class="dropdown-item" href="#">Skyline Bar</a></li>
+                      <li><a class="dropdown-item" href="#">Haven Heights</a></li>
+                      <li><a class="dropdown-item" href="#">Sunset Lounge</a></li>
+                    </ul>
+                  </li>
+                  <li class="nav-item"><a class="nav-link" href="/pages/Promotions.html">Promotions</a></li>
+                  <!-- Events -->
+                  <li class="nav-item dropdown">
+                    <a class="nav-link" href="#Event">Event</a>
+                    <ul class="dropdown-menu text-uppercase">
+                      <li><a class="dropdown-item" href="#">Weddings 💍</a></li>
+                      <li><a class="dropdown-item" href="#">Corporate 💼</a></li>
+                      <li><a class="dropdown-item" href="#">Social 🎉</a></li>
+                      <li><a class="dropdown-item" href="#">Banquets 🍷</a></li>
+                      <li><a class="dropdown-item" href="#">Custom 🎊</a></li>
+                    </ul>
+                  </li>
+                  <li class="nav-item"><a class="nav-link" href="/pages/Gallory.html">Gallery</a></li>
+                </ul>
+               
+                
+          <script>
+            const form = document.getElementById('Event');
+            const input = document.getElementById('Dining');
+            const dataList = document.getElementById('dataList').getElementsByTagName('li');
+          
+            form.addEventListener('submit', function(e) {
+              e.preventDefault(); // Prevent page reload
+              const query = input.value.toLowerCase();
+          
+              for (let item of dataList) {
+                if (item.textContent.toLowerCase().includes(query)) {
+                  item.style.display = '';
+                } else {
+                  item.style.display = 'none';
+                }
+              }
+            });
+          </script>
+              </div>
+            </div>
+          </nav>
+          
+          <!-- Custom Navbar Styles -->
+          <style>
+            .custom-navbar {
+              background: rgba(0, 0, 0, 0.4) !important; /* transparent with dark tint */
+              padding: 1rem 2rem; /* more height */
+              transition: background 0.3s ease-in-out;
+            }
+          
+            /* Make navbar solid on scroll */
+            .custom-navbar.scrolled {
+              background: rgba(0, 0, 0, 0.9) !important;
+            }
+          
+            /* Dropdown show on hover */
+            .navbar .dropdown:hover .dropdown-menu {
+              display: block;
+              margin-top: 0; 
+              opacity: 1;
+              visibility: visible;
+              transform: translateY(0);
+            }
+          
+            .navbar .dropdown-menu {
+              margin-top: 0;
+              opacity: 0;
+              visibility: hidden;
+              transform: translateY(10px);
+              transition: all 0.3s ease;
+            }
+          
+            .nav-link {
+              font-size: 1.1rem;
+              padding: 0.7rem 1rem;
+            }
+          </style>
+          
+          
+          <script>
+            window.addEventListener("scroll", function () {
+              const navbar = document.querySelector(".custom-navbar");
+              navbar.classList.toggle("scrolled", window.scrollY > 50);
+            });
+          </script>
+          </div>
+             <br>
+             <br><br>
+
+<body class="bg-light text-bg-dark">
+
+  <!-- MODERN EVENTS SECTION -->
+  <section class="py-5" id="Event">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <!-- Left Text Column -->
+        <div class="col-lg-5">
+          <div class="event-intro">
+            <h2 class="text-black">Memorable Events, Perfectly Crafted</h2>
+            <p class="text-muted">From grand weddings to professional conferences, our venues and expert team create unforgettable experiences with style, comfort, and luxury.</p>
+            <a href="#" class="btn btn-info btn-lg text-light">Book Your Day</a>
+          </div>
+        </div>
+
+        <!-- Right Carousel Column -->
+        <div class="col-lg-7">
+          <div id="eventsCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+
+              <!-- Slide 1 -->
+              <div class="carousel-item active position-relative">
+                <img src="/assets/images/SLCBWeddingsGalaBallroom1.webp" class="d-block w-100" alt="Wedding">
+                <div class="carousel-caption caption-left text-start">
+                  <h3 class="fw-bold">Elegant Wedding Venues</h3>
+                  <p>Celebrate your special day with luxury ballrooms and world-class service.</p>
+                  <a href="#" class="btn btn-outline-light btn-sm mt-2">Explore Weddings</a>
+                </div>
+              </div>
+
+              <!-- Slide 2 -->
+              <div class="carousel-item position-relative">
+                <img src="/assets/images/meeting_wide.jpg" class="d-block w-100" alt="Meeting">
+                <div class="carousel-caption caption-right text-end">
+                  <h3 class="fw-bold">Professional Meeting Spaces</h3>
+                  <p>Host business events and conferences in fully equipped modern rooms.</p>
+                  <a href="#" class="btn btn-outline-light btn-sm mt-2">Book a Meeting</a>
+                </div>
+              </div>
+
+               <!-- Slide 3 -->
+               <div class="carousel-item position-relative">
+                <img src="/assets/images/istockphoto-177379806-612x612.jpg" class="d-block w-100" alt="Banquets & Meetings">
+                <div class="carousel-caption caption-right text-center">
+                  <h3 class="fw-bold">Elegant Banquets & Meetings</h3>
+                  <p>From intimate gatherings to grand celebrations, our versatile venues set the perfect stage.</p>
+                  <a href="#" class="btn btn-outline-light btn-sm mt-2">Book Your Event</a>
+                </div>
+              </div>
+              
+
+
+              <!-- Slide 4 -->
+              <div class="carousel-item position-relative">
+                <img src="/assets/images/654c3d30271875001de642ab.jpg" class="d-block w-100" alt="Ballroom">
+                <div class="carousel-caption caption-center text-center">
+                  <h3 class="fw-bold">Grand Ballroom Experience</h3>
+                  <p>Luxurious atmosphere with stunning decor for memorable events.</p>
+                  <a href="#" class="btn btn-outline-light btn-sm mt-2">View Ballrooms</a>
+                </div>
+              </div>
+
+            <!-- Slide 5-->
+              <div class="carousel-item position-relative">
+                 <img src="/assets/images/social event.jpg" class="d-block w-100" alt="Ballroom Event">
+                 <div class="carousel-caption caption-center text-center">
+                   <h3 class="fw-bold">Unforgettable Social Gatherings</h3>
+                   <p>Celebrate life’s special moments in our grand ballroom, crafted for elegance and joy.</p>
+                   <a href="#" class="btn btn-outline-light btn-sm mt-2">Explore Venues</a>
+                  </div>
+              </div>
+  
+
+            </div>
+
+            <!-- Controls -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#eventsCarousel" data-bs-slide="prev">
+              <span class="carousel-control-prev-icon" style="filter: invert(1); transform: scale(1.5);"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#eventsCarousel" data-bs-slide="next">
+              <span class="carousel-control-next-icon" style="filter: invert(1); transform: scale(1.5);"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-light pt-5 pb-3">
+    <div class="container">
+      <div class="row">
+
+        <!-- About -->
+        <div class="col-md-4 mb-4">
+          <h5 class="fw-bold border-bottom border-primary pb-2 d-inline-block">The Grand Haven</h5>
+          <p class="mt-3">Experience luxury, elegance, and world-class hospitality at the heart of Galle, Sri Lanka. From premium rooms to fine dining and exclusive events, every moment with us is unforgettable.</p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="col-md-4 mb-4">
+          <h5 class="fw-bold border-bottom border-primary pb-2 d-inline-block">Quick Links</h5>
+          <ul class="list-unstyled mt-3">
+            <li><a href="#Accommodation" class="text-light text-decoration-none d-block py-1">Accommodation</a></li>
+            <li><a href="#Dining" class="text-light text-decoration-none d-block py-1">Dining</a></li>
+            <li><a href="#Event" class="text-light text-decoration-none d-block py-1">Events</a></li>
+            <li><a href="#Promotions" class="text-light text-decoration-none d-block py-1">Promotions</a></li>
+            <li><a href="#Gallery" class="text-light text-decoration-none d-block py-1">Gallery</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="col-md-4 mb-4">
+          <h5 class="fw-bold border-bottom border-primary pb-2 d-inline-block">Contact Us</h5>
+          <p class="mt-3"><i class="bi bi-geo-alt-fill me-2"></i>123 Galle Road, Galle, Sri Lanka</p>
+          <p><i class="bi bi-telephone-fill me-2"></i>+94 123 456 789</p>
+          <p><i class="bi bi-envelope-fill me-2"></i>info@grandhaven.lk</p>
+          <div class="d-flex gap-3 fs-4 mt-3">
+            <a href="#" class="text-light"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="text-light"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="text-light"><i class="bi bi-twitter"></i></a>
+            <a href="#" class="text-light"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+
+      </div>
+
+      <hr class="border-light">
+      <div class="text-center small">&copy; 2025 The Grand Haven. All Rights Reserved.</div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+ 
+</body>
+</html>

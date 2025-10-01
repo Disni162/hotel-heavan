@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hotel Booking - Bootstrap Only</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #0c0c0c;
+      color: #fff;
+    }
+
+    .booking-container {
+      max-width: 500px;
+      margin: 100px auto;
+      background-color: #1a1a1a;
+      padding: 30px;
+      border-radius: 10px;
+    }
+
+    .form-control {
+      background-color: #000;
+      color: #fff;
+      border: 1px solid #555;
+    }
+
+    .btn-book {
+      background-color: white;
+      color: black;
+      font-weight: bold;
+      width: 100%;
+    }
+
+    .error-message {
+      color: #ff4d4d;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="booking-container">
+    <h4 class="mb-4 text-center text-uppercase">Check Availability</h4>
+    
+    <form id="bookingForm" novalidate>
+      <div class="mb-3">
+        <label for="checkin" class="form-label">Check-in Date</label>
+        <input type="date" class="form-control" id="checkin" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="checkout" class="form-label">Check-out Date</label>
+        <input type="date" class="form-control" id="checkout" required>
+      </div>
+
+      <button type="submit" class="btn btn-book">BOOK NOW</button>
+      <div id="errorMsg" class="error-message"></div>
+    </form>
+  </div>
+
+  <!-- Navbar -->
+  <div>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top custom-navbar">
+        <div class="container-fluid">
+          <a class="navbar-brand d-flex align-items-center fs-3 fw-bold" href="#">
+            <img src="/assets/images/logo.png" alt="Grand Haven Logo" width="50" height="50" class="me-2 rounded-circle shadow-sm">
+            THE GRAND HAVEN
+          </a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" 
+                  data-bs-target="#navbarNav" aria-controls="navbarNav" 
+                  aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav m-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="/index.html">Home</a></li> 
+              <!-- Accommodation -->
+              <li class="nav-item dropdown">
+                <a class="nav-link" href="#Accommodation">Accommodation</a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="#SUPERIOR">SUPERIOR ROOM</a></li>
+                  <li><a class="dropdown-item" href="#DELUXE">DELUXE ROOM</a></li>
+                  <li><a class="dropdown-item" href="#PREMIUM">PREMIUM ROOM</a></li>
+                  <li><a class="dropdown-item" href="#EXECUTIVE">EXECUTIVE ROOMS</a></li>
+                  <li><a class="dropdown-item" href="#SUITES">SUITES</a></li>
+                </ul>
+              </li>
+              <!-- Dining -->
+              <li class="nav-item dropdown">
+                <a class="nav-link" href="/pages/Dining.html">Dining</a>
+                <ul class="dropdown-menu text-uppercase">
+                  <li><a class="dropdown-item" href="#">Harbor View</a></li>
+                  <li><a class="dropdown-item" href="#">The Haven Table</a></li>
+                  <li><a class="dropdown-item" href="#">Lagoon Grill</a></li>
+                  <li><a class="dropdown-item" href="#">The Grand Brew</a></li>
+                  <li><a class="dropdown-item" href="#">Haven Lounge</a></li>
+                  <li><a class="dropdown-item" href="#">Seashells</a></li>
+                  <li><a class="dropdown-item" href="#">Skyline Bar</a></li>
+                  <li><a class="dropdown-item" href="#">Haven Heights</a></li>
+                  <li><a class="dropdown-item" href="#">Sunset Lounge</a></li>
+                </ul>
+              </li>
+              <li class="nav-item"><a class="nav-link" href="/pages/Promotions.html">Promotions</a></li>
+              <!-- Events -->
+              <li class="nav-item dropdown">
+                <a class="nav-link" href="/pages/Event.html">Events</a>
+                <ul class="dropdown-menu text-uppercase">
+                  <li><a class="dropdown-item" href="#">Weddings 💍</a></li>
+                  <li><a class="dropdown-item" href="#">Corporate 💼</a></li>
+                  <li><a class="dropdown-item" href="#">Social 🎉</a></li>
+                  <li><a class="dropdown-item" href="#">Banquets 🍷</a></li>
+                  <li><a class="dropdown-item" href="#">Custom 🎊</a></li>
+                </ul>
+              </li>
+              <li class="nav-item"><a class="nav-link" href="/pages/Gallory.html">Gallery</a></li>
+            </ul>
+           
+            
+      <script>
+        const form = document.getElementById('Event');
+        const input = document.getElementById('Dining');
+        const dataList = document.getElementById('dataList').getElementsByTagName('li');
+      
+        form.addEventListener('submit', function(e) {
+          e.preventDefault(); // Prevent page reload
+          const query = input.value.toLowerCase();
+      
+          for (let item of dataList) {
+            if (item.textContent.toLowerCase().includes(query)) {
+              item.style.display = '';
+            } else {
+              item.style.display = 'none';
+            }
+          }
+        });
+      </script>
+          </div>
+        </div>
+      </nav>
+      
+      <!-- Custom Navbar Styles -->
+      <style>
+        .custom-navbar {
+          background: rgba(0, 0, 0, 0.4) !important; /* transparent with dark tint */
+          padding: 1rem 2rem; /* more height */
+          transition: background 0.3s ease-in-out;
+        }
+      
+        /* Make navbar solid on scroll */
+        .custom-navbar.scrolled {
+          background: rgba(0, 0, 0, 0.9) !important;
+        }
+      
+        /* Dropdown show on hover */
+        .navbar .dropdown:hover .dropdown-menu {
+          display: block;
+          margin-top: 0; 
+          opacity: 1;
+          visibility: visible;
+          transform: translateY(0);
+        }
+      
+        .navbar .dropdown-menu {
+          margin-top: 0;
+          opacity: 0;
+          visibility: hidden;
+          transform: translateY(10px);
+          transition: all 0.3s ease;
+        }
+      
+        .nav-link {
+          font-size: 1.1rem;
+          padding: 0.7rem 1rem;
+        }
+      </style>
+      
+      
+      <script>
+        window.addEventListener("scroll", function () {
+          const navbar = document.querySelector(".custom-navbar");
+          navbar.classList.toggle("scrolled", window.scrollY > 50);
+        });
+      </script>
+      </div>
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    document.getElementById('bookingForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const checkin = document.getElementById('checkin').value;
+      const checkout = document.getElementById('checkout').value;
+      const errorMsg = document.getElementById('errorMsg');
+
+      if (!checkin || !checkout) {
+        errorMsg.textContent = 'Error... Please select both Check-in and Check-out dates!';
+        return;
+      }
+
+      if (checkout <= checkin) {
+        errorMsg.textContent = 'Check-out date must be after Check-in date!';
+        return;
+      }
+
+      errorMsg.textContent = '';
+      alert(`Booking successful from ${checkin} to ${checkout}!`);
+    });
+  </script>
+
+<footer class="bg-dark text-light pt-5 pb-3 ">
+    <div class="container"sta>
+      <div class="row">
+  
+        <!-- About -->
+        <div class="col-md-4 mb-4">
+          <h5 class="fw-bold">The Grand Haven</h5>
+          <p>Experience luxury, elegance, and world-class hospitality at the heart of Galle, Sri Lanka. From premium rooms to fine dining and exclusive events, every moment with us is unforgettable.</p>
+        </div>
+  
+        <!--  Links -->
+        <div class="col-md-4 mb-4">
+          <h5 class="fw-bold">Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="#Accommodation" class="text-light text-decoration-none">Accommodation</a></li>
+            <li><a href="#Dining" class="text-light text-decoration-none">Dining</a></li>
+            <li><a href="#Event" class="text-light text-decoration-none">Events</a></li>
+            <li><a href="#Promotions" class="text-light text-decoration-none">Promotions</a></li>
+            <li><a href="#Gallery" class="text-light text-decoration-none">Gallery</a></li>
+          </ul>
+        </div>
+  
+        <!-- Contact  -->
+        <div class="col-md-4 mb-4">
+          <h5 class="fw-bold">Contact Us</h5>
+          <p><i class="bi bi-geo-alt-fill"></i> 123 Galle Road, Galle, Sri Lanka</p>
+          <p><i class="bi bi-telephone-fill"></i> +94 123 456 789</p>
+          <p><i class="bi bi-envelope-fill"></i> info@grandhaven.lk</p>
+          <div class="d-flex gap-3 mt-2">
+            <a href="#" class="text-light fs-5"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="text-light fs-5"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="text-light fs-5"><i class="bi bi-twitter"></i></a>
+            <a href="#" class="text-light fs-5"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+  
+      </div>
+  
+      <hr class="bg-light">
+      
+      <div class="text-center small">
+        &copy; 2025 The Grand Haven. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+  
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  
+</body>
+</html>
